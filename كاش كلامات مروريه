@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Extractor</title>
+
+<style>
+body {
+    background: #10131c;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 25px;
+}
+.container {
+    max-width: 650px;
+    margin: auto;
+    background: #1b2030;
+    padding: 25px;
+    border-radius: 15px;
+}
+textarea {
+    width: 95%;
+    height: 160px;
+    background: #0d111a;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 15px 0;
+}
+button {
+    background: #00c896;
+    color: black;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+#results {
+    background: #0d111a;
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 50px;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🔐 Password Extractor</h1>
+<p>استخراج سلاسل كلمات المرور المحتملة من النصوص</p>
+
+<textarea id="input" placeholder="ألصق النص هنا..."></textarea>
+
+<br>
+<button onclick="extractPasswords()">استخراج</button>
+<button onclick="copyResults()">نسخ النتائج</button>
+<button onclick="clearAll()">مسح</button>
+
+<h3>النتائج:</h3>
+<div id="results">لا توجد نتائج بعد</div>
+</div>
+
+<script>
+function extractPasswords() {
+    const text = document.getElementById("input").value;
+
+    // استخراج القيم المرتبطة بتسميات كلمات المرور
+    const pattern = /(?:password|passwd|pwd|pass)\s*[:=]\s*["']?([^\s"'&,;]+)/gi;
+
+    const matches = [...text.matchAll(pattern)];
+    const passwords = [...new Set(matches.map(m => m[1]))];
+
+    const results = document.getElementById("results");
+
+    if (passwords.length === 0) {
+        results.textContent = "لم يتم العثور على كلمات مرور محتملة.";
+        return;
+    }
+
+    results.textContent = passwords.join("\n");
+}
+
+function copyResults() {
+    const text = document.getElementById("results").textContent;
+
+    if (!text || text.includes("لا توجد نتائج")) return;
+
+    navigator.clipboard.writeText(text)
+        .then(() => alert("تم نسخ النتائج"));
+}
+
+function clearAll() {
+    document.getElementById("input").value = "";
+    document.getElementById("results").textContent = "لا توجد نتائج بعد";
+}
+</script>
+
+</body>
+</html>
