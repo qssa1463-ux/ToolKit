@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="description" content="ToolKit - مجموعة أدوات برمجية سريعة وآمنة تعمل في متصفحك." />
+    <title>ToolKit | أدوات للمبرمجين</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2313192b%22/><text x=%2232%22 y=%2241%22 text-anchor=%22middle%22 font-size=%2230%22 fill=%22%239eacff%22>&lt;/&gt;</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ToolKit home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>ToolKit</span>
+      </a>
+      <nav aria-label="التنقل الرئيسي">
+        <a class="nav-link active" href="#tools">الأدوات</a>
+        <a class="nav-link" href="#about">عن الموقع</a>
+      </nav>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="تبديل المظهر">
+        <span id="themeIcon">☾</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span></span> جميع الأدوات مجانية ولا تحتاج تسجيل</div>
+        <h1>أدوات برمجية.<br /><span>بسرعة البرق.</span></h1>
+        <p>حوّل النص، نظّم الأكواد، وأنشئ معرفات فريدة — مباشرة من متصفحك، وبياناتك لا تغادر جهازك.</p>
+        <div class="search-wrap">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10.5 18a7.5 7.5 0 1 1 5.3-2.2A7.5 7.5 0 0 1 10.5 18Zm0-12.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/><path d="m16 16 5 5"/></svg>
+          <input id="search" type="search" placeholder="ابحث عن أداة..." autocomplete="off" />
+          <kbd>/</kbd>
+        </div>
+      </section>
+
+      <section class="tools-section" id="tools">
+        <div class="section-heading">
+          <h2>الأدوات الشائعة</h2>
+          <span id="toolCount">6 أدوات</span>
+        </div>
+        <div class="tools-grid" id="toolsGrid">
+          <article class="tool-card" data-tool="json" data-name="منسق JSON تنسيق البيانات">
+            <div class="tool-icon blue">{ }</div>
+            <h3>منسق JSON</h3>
+            <p>تنسيق وتصغير وتحليل بيانات JSON.</p>
+            <button type="button" data-open="json">فتح الأداة <span>←</span></button>
+          </article>
+          <article class="tool-card" data-tool="base64" data-name="Base64 ترميز فك تشفير النص">
+            <div class="tool-icon violet">64</div>
+            <h3>Base64</h3>
+            <p>ترميز وفك ترميز النصوص فورياً.</p>
+            <button type="button" data-open="base64">فتح الأداة <span>←</span></button>
+          </article>
+          <article class="tool-card" data-tool="hash" data-name="مولد Hash SHA MD5 تشفير">
+            <div class="tool-icon cyan">#</div>
+            <h3>مولد Hash</h3>
+            <p>إنشاء بصمات SHA-1 وSHA-256 وSHA-512.</p>
+            <button type="button" data-open="hash">فتح الأداة <span>←</span></button>
+          </article>
+          <article class="tool-card" data-tool="uuid" data-name="مولد UUID معرف فريد">
+            <div class="tool-icon amber">ID</div>
+            <h3>مولد UUID</h3>
+            <p>إنشاء معرفات UUIDv4 عشوائية.</p>
+            <button type="button" data-open="uuid">فتح الأداة <span>←</span></button>
+          </article>
+          <article class="tool-card" data-tool="case" data-name="محول الأحرف حروف كبيرة صغيرة">
+            <div class="tool-icon pink">Aa</div>
+            <h3>محول الأحرف</h3>
+            <p>تحويل النص إلى أحرف كبيرة أو صغيرة.</p>
+            <button type="button" data-open="case">فتح الأداة <span>←</span></button>
+          </article>
+          <article class="tool-card" data-tool="timestamp" data-name="محول التاريخ timestamp unix">
+            <div class="tool-icon green">T</div>
+            <h3>محول Timestamp</h3>
+            <p>تحويل Unix timestamp إلى تاريخ قابل للقراءة.</p>
+            <button type="button" data-open="timestamp">فتح الأداة <span>←</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="privacy" id="about">
+        <div class="privacy-icon">✓</div>
+        <div><strong>خصوصية تامة</strong><p>كل العمليات تتم داخل متصفحك ولا يتم إرسال أي بيانات للخادم.</p></div>
+      </section>
+    </main>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-panel">
+        <header class="modal-header">
+          <h2 id="modalTitle">الأداة</h2>
+          <button class="icon-button" id="closeModal" type="button" aria-label="إغلاق">×</button>
+        </header>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">تم النسخ</div>
+    <script src="script.js"></script>
+  </body>
+</html>
